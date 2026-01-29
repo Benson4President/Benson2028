@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeffrey Benson 4 President</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fafafa;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .site-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .site-title span {
+            color: #a8dadc;
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        nav a.donate-btn {
+            background: #e63946;
+            color: #fff;
+        }
+
+        nav a.donate-btn:hover {
+            background: #c1121f;
+        }
+
+        /* Mobile nav */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            .site-title {
+                font-size: 1.4em;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding-top: 15px;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            nav a {
+                padding: 12px 15px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        h1.page-title {
+            text-align: center;
+            color: #1a1a2e;
+            border-bottom: 3px solid #4a4e69;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        /* ==================== COLLAPSIBLE SECTIONS ==================== */
+        details {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        details[open] {
+            border-color: #4a4e69;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #1a1a2e;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.4em;
+            font-weight: 300;
+            color: #4a4e69;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+            margin-left: 15px;
+        }
+
+        details[open] > summary::after {
+            content: '−';
+        }
+
+        summary:hover {
+            background: #f5f5f5;
+        }
+
+        .details-content {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .details-content p {
+            margin-top: 15px;
+        }
+
+        .details-content ul, .details-content ol {
+            margin-top: 15px;
+            margin-left: 25px;
+        }
+
+        .details-content li {
+            margin-bottom: 8px;
+        }
+
+        /* ==================== TOP-LEVEL SECTIONS ==================== */
+        .top-section {
+            margin-bottom: 25px;
+        }
+
+        .top-section > summary {
+            background: #4a4e69;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 1.15em;
+        }
+
+        .top-section[open] > summary {
+            border-radius: 6px 6px 0 0;
+        }
+
+        .top-section > summary:hover {
+            background: #3d4059;
+        }
+
+        .top-section > summary::after {
+            color: #fff;
+        }
+
+        .top-section > .details-content {
+            background: #fff;
+            border-radius: 0 0 6px 6px;
+        }
+
+        /* ==================== FRAMEWORK SUBSECTIONS ==================== */
+        .framework-subsection {
+            margin-top: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+
+        .framework-subsection > summary {
+            background: #f8f9fa;
+            font-size: 1em;
+            padding: 12px 18px;
+        }
+
+        .framework-subsection[open] > summary {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .framework-subsection > .details-content {
+            padding: 15px 18px;
+        }
+
+        /* ==================== ISSUE CATEGORIES ==================== */
+        .issues-category {
+            margin-bottom: 15px;
+        }
+
+        .category-header {
+            background: #4a4e69;
+            color: #fff;
+            padding: 12px 20px;
+            margin: 30px 0 10px 0;
+            border-radius: 6px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        /* ==================== POSITION MARKER ==================== */
+        .position-marker {
+            font-size: 0.9em;
+            color: #555;
+            font-weight: 500;
+            font-style: italic;
+            display: block;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        /* ==================== DEEPER CUTS ==================== */
+        .deeper-cuts {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px solid #4a4e69;
+        }
+
+        .deeper-cuts-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .deeper-cuts-header h2 {
+            color: #4a4e69;
+            margin-bottom: 5px;
+        }
+
+        .deeper-cuts-header p {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* ==================== CLOSING ==================== */
+        .closing {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .closing p {
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .closing strong {
+            font-size: 1.2em;
+        }
+
+        /* ==================== LINKS ==================== */
+        a {
+            color: #4a4e69;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 600px) {
+            main {
+                padding: 15px 10px;
+            }
+
+            summary {
+                padding: 12px 15px;
+                font-size: 0.95em;
+            }
+
+            h1.page-title {
+                font-size: 1.5em;
+            }
+
+            .category-header {
+                font-size: 1.1em;
+                padding: 10px 15px;
+            }
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 8px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: #4a4e69;
+            color: #fff;
+            padding: 20px 25px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.4em;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8em;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 5px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .modal-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            .modal-content {
+                max-height: 90vh;
+            }
+
+            .modal-header {
+                padding: 15px 20px;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header>
+    <div class="header-container">
+        <div class="site-title">Jeffrey Benson <span>4 President</span></div>
+        
+        <button class="mobile-menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+        
+        <nav>
+            <a href="#" onclick="openModal(); return false;">About Me</a>
+            <a href="#platform">Platform</a>
+            <a href="#">Contact</a>
+            <a href="#" class="donate-btn">Donate</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ==================== ABOUT ME MODAL ==================== -->
+<div class="modal-overlay" id="aboutModal" onclick="closeModalOutside(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h2>About Me</h2>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>I took an unconventional path to get here.</p>
+            
+            <p>I dropped out of high school. Got my GED. Enlisted as an Army medic. Went to college for biochemistry. Failed out. Tried again. Failed out again. Eventually graduated.</p>
+            
+            <p>I worked in real estate. I was a stay-at-home dad. I taught myself to code from scratch and built a full-stack web application. Now I'm a law student at Syracuse University College of Law, studying constitutional law and administrative law while raising my kids.</p>
+            
+            <p>I've seen the system from a lot of angles. I've been the guy who couldn't make it work. I've been the guy who figured it out despite the obstacles. I've been the guy who watched other people get chewed up by systems that were never designed to help them.</p>
+            
+            <p>I'm not a career politician. I'm not independently wealthy. I don't have a donor network or a party machine behind me. What I have is a diagnosis of what's broken and a framework for fixing it.</p>
+            
+            <p>I'm running because I believe the system is rigged — not in the paranoid sense, but in the structural sense. Power is concentrated in the hands of people who benefit from keeping it that way. That concentration corrupts everything it touches: markets, government, healthcare, criminal justice, media, foreign policy. All of it.</p>
+            
+            <p>I believe that if we equalize power — if we raise the floor until everyone has enough leverage to negotiate for themselves — the systems will self-correct. Markets will actually work. Democracy will actually represent people. Justice will actually be just.</p>
+            
+            <p>I'm not asking you to trust me. I'm asking you to look at the framework and see if it makes sense. If it does, the policies follow. If it doesn't, tell me where I'm wrong.</p>
+            
+            <p>I can talk to anyone. I believe I can reach anyone who's willing to be reached. The only people beyond my reach are those who know exactly what they're doing, benefit from it, and refuse to stop. That's a smaller group than you might think.</p>
+            
+            <p>Everyone else? Let's talk.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main>
+
+<h1 class="page-title">Policy Platform</h1>
+
+<!-- ==================== FRAMEWORK ==================== -->
+<details class="top-section" id="platform" open>
+    <summary>Guiding Philosophy and Framework - The "Why?" of All of This</summary>
+    <div class="details-content">
+        
+        <details class="framework-subsection" open>
+            <summary>What's Actually Broken?</summary>
+            <div class="details-content">
+                <p>Power is concentrated. That's it. That's the diagnosis.</p>
+                
+                <p>The debate between capitalism and socialism, left and right, liberal and conservative — it's the wrong frame. It keeps us arguing about systems while ignoring the conditions under which any system operates.</p>
+                
+                <p>Markets aren't inherently good or bad. They're a coordination tool. Under conditions of power asymmetry, they produce exploitation. Under conditions of power equality, they produce mutual benefit.</p>
+                
+                <p>Government isn't inherently good or bad. It's a mechanism for collective action. When captured by concentrated power, it serves the few. When accountable to distributed power, it serves the many.</p>
+                
+                <p>Every system we have — economic, political, legal, social — is corrupted by the same underlying problem: a small number of people have accumulated enough power to rig the rules in their favor, and they use that power to accumulate more.</p>
+                
+                <p>This isn't conspiracy theory. It's just how power works when left unchecked.</p>
+            </div>
+        </details>
+        
+        <details class="framework-subsection" open>
+            <summary>What's the Fix?</summary>
+            <div class="details-content">
+                <p>Equalize power. Raise the floor.</p>
+                
+                <p>We've been asking the wrong question. The policy debate has always been: "How thin can the safety net be before people fall through?" That's livestock management. That's calculating how little you can give people before they revolt.</p>
+                
+                <p>The right question is: "How high can we raise the floor until it's just where everyone stands?"</p>
+                
+                <p>At ground level, no one falls. The net disappears because it's no longer a net — it's just the floor. The debate about capitalism vs. socialism becomes irrelevant, like arguing about whether the ground is a "safety feature."</p>
+                
+                <p>Concretely, this means:</p>
+                <ul>
+                    <li><strong>Universal Basic Income</strong> — Everyone has enough to survive, unconditionally</li>
+                    <li><strong>Universal Healthcare</strong> — No one goes bankrupt from getting sick</li>
+                    <li><strong>Universal Retirement Income</strong> — No one works until they die</li>
+                    <li><strong>Progressive taxation</strong> — Wealth cannot accumulate to the point of domination</li>
+                    <li><strong>Media decentralization</strong> — No one controls the flow of information</li>
+                </ul>
+                
+                <p>These aren't a wish list. They're the preconditions for systems that actually work. Once everyone has enough power to say no to a bad deal, markets clear at honest prices. Once everyone has enough security to participate in democracy, government becomes accountable. Once desperation is eliminated, crime plummets, addiction declines, and most of the social pathologies we spend billions managing simply... disappear.</p>
+            </div>
+        </details>
+        
+        <details class="framework-subsection">
+            <summary>The Convergence Thesis</summary>
+            <div class="details-content">
+                <p>The libertarians were right that free markets work — on paper. What they never figured out is that a captured market can never be free. You can't have a free market when one side of every transaction has all the leverage. Remove the capture, equalize the power, and markets actually function the way they're supposed to.</p>
+                
+                <p>The Marxists were right that capitalism produces exploitation — under conditions of power asymmetry. But you don't need to abolish markets to fix that. You need to abolish the asymmetry. Well-regulated markets, where everyone has exit power and basic security, converge toward the outcomes communists want anyway: production organized around human need, no exploitation of labor, resources distributed to meet human needs.</p>
+                
+                <p>I'm not proposing a new system. I'm proposing raising the floor until the system question stops mattering.</p>
+            </div>
+        </details>
+        
+        <details class="framework-subsection">
+            <summary>Why Should I Trust You?</summary>
+            <div class="details-content">
+                <p>You shouldn't. Not yet.</p>
+                
+                <p>Trust is earned. I'm asking for something smaller: engagement. Look at the framework. See if it makes sense. Check the policies against it. Notice how they cohere.</p>
+                
+                <p>Most politicians have a platform — a grab bag of positions assembled to appeal to a coalition. I have a diagnosis. Every policy on this page flows from the same analysis: power is concentrated, that concentration corrupts everything, equalize power and systems self-correct.</p>
+                
+                <p>If the diagnosis is wrong, tell me. I'll listen. I've been wrong before — I failed out of college twice, remember? I know what it's like to have my assumptions shattered.</p>
+                
+                <p>But if the diagnosis is right, then the question isn't whether to trust me. The question is whether you're ready to build something different.</p>
+            </div>
+        </details>
+        
+    </div>
+</details>
+
+<!-- ==================== ECONOMY ==================== -->
+<div class="category-header">Economy</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Economy - Universal Basic Income as a Foundation for Equity</summary>
+        <div class="details-content">
+            <span class="position-marker">I support Universal Basic Income as a foundational policy.</span>
+            
+            <p>UBI distributes purchasing power across the country, with disproportionate benefit to hollowed-out rural communities that have been starved of economic activity. It creates a positive feedback loop: increased local spending leads to increased local tax revenue, which funds local services, which attracts more people and businesses.</p>
+            
+            <p>More fundamentally, UBI gives everyone leverage. When you can say no to a bad job, employers have to offer better terms. When you can survive without selling your labor under duress, the labor market actually becomes a market instead of a coercion mechanism.</p>
+            
+            <p>This is how we revive Main Street. This is how we empower workers without mandating it from above. This is how we make markets actually free.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - Phase Out Minimum Wage as Workers Gain Power</summary>
+        <div class="details-content">
+            <span class="position-marker">I support phasing out the minimum wage as UBI empowers workers to negotiate for themselves.</span>
+            
+            <p>In a healthy functioning economy with UBI, minimum wage becomes unnecessary. Workers will have the leverage to demand fair compensation because they can walk away from exploitative offers. The floor is already there — it's the UBI.</p>
+            
+            <p>I'm libertarian about markets, but only when the preconditions for liberty exist. You can't have free negotiation when one side is desperate. Remove the desperation, and free negotiation actually works.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - Deficits Were Always a Wealth Transfer Upward</summary>
+        <div class="details-content">
+            <span class="position-marker">I support progressive taxation sufficient to fund universal programs and eliminate structural deficits.</span>
+            
+            <p>The national debt was always a scam. Instead of taxing the wealthy fairly, we borrowed from them — and paid them interest. Deficit spending was a mechanism to funnel money upward while pretending to fund public goods.</p>
+            
+            <p>We will pay down the debt and functionally eliminate structural deficits. This isn't austerity — it's honesty. We'll fund what we need through taxation, not through borrowing from the people who should have been taxed in the first place.</p>
+            
+            <p>This will also be necessary as the world increasingly rejects US hegemony and the dollar-based financial system. We cannot maintain infinite deficits when other countries stop buying our debt.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - Progressive Property Tax to Break Corporate Landlordism</summary>
+        <div class="details-content">
+            <span class="position-marker">I support a national progressive property tax with an exemption for primary residences.</span>
+            
+            <p>This targets institutional investors — the Blackrocks of the world who have been hoovering up single-family homes and commercial real estate. Portfolio-based progressivity incentivizes divestiture: it becomes cost-prohibitive to own vast portfolios, so assets get sold to people who will actually use them.</p>
+            
+            <p>Primary residence exemption protects family homes while targeting absentee landlordism and corporate consolidation.</p>
+            
+            <p>I'm not dogmatically attached to this specific mechanism. If there's a better way to achieve the same goal — breaking up concentrated property ownership and returning housing to actual residents — I'm open to it.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - Tariffs as Strategic Tool, Not Ideology</summary>
+        <div class="details-content">
+            <span class="position-marker">I support tariffs as a strategic tool for industrial development, deployed intelligently and sparingly.</span>
+            
+            <p>Tariffs coupled with intelligent investment can support growing domestic industries. They are a tool, not an ideology.</p>
+            
+            <p>As for trade generally: I'm fine with trade conducted in a humane and non-exploitative manner. What I oppose is the current system, where trade agreements are negotiated by corporate interests to facilitate extraction and exploitation. Trade should benefit workers in all countries, not just shareholders.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - Cryptocurrency is a Ponzi Scheme</summary>
+        <div class="details-content">
+            <span class="position-marker">I oppose cryptocurrency as currently constituted.</span>
+            
+            <p>Crypto has been a Ponzi scheme from the start — pump-and-dump manipulation, market gaming, and gambling dressed up as innovation. The underlying technology is interesting, but the implementation has been catastrophic.</p>
+            
+            <p>The environmental cost alone is disqualifying: mining operations consuming enormous amounts of energy to produce nothing of value. If people actually used crypto as currency, that would be one thing. But it's purely a speculative asset — a bubble that will eventually pop, leaving ordinary people holding the bag while early manipulators walk away rich.</p>
+            
+            <p>Under the current administration, it has become even worse: a vehicle for what appears to be direct emoluments violations, with foreign governments funneling money to political figures through coin purchases. This should be prosecuted, not celebrated.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - The Gig Economy Needs Worker Power, Not Regulation</summary>
+        <div class="details-content">
+            <span class="position-marker">I support worker empowerment that will naturally reform the gig economy.</span>
+            
+            <p>The gig economy has genuine appeal — people want flexibility, autonomy, the ability to work on their own terms. That appetite is real and should be honored.</p>
+            
+            <p>The problem is that the gig economy has been captured by corporations that extract value from workers while providing none of the benefits or protections of traditional employment. The "flexibility" becomes a trap when you have no leverage and no alternatives.</p>
+            
+            <p>Under UBI, gig workers will have actual negotiating power. They can reject exploitative terms because they don't need the gig to survive. The gig economy will evolve naturally into something that actually serves workers rather than extracting from them.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - The Federal Reserve Must Serve Citizens</summary>
+        <div class="details-content">
+            <span class="position-marker">I support reforming the Federal Reserve to maximize benefit to citizens.</span>
+            
+            <p>The Fed's dual mandate — price stability and maximum employment — should be interpreted in favor of working people, not financial markets. Monetary policy has been used to protect asset prices for the wealthy while workers bear the costs of inflation control.</p>
+            
+            <p>I don't have a specific restructuring proposal yet. This is an area where I want more input and collaboration. But the principle is clear: monetary policy must serve the people, not the banks.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - Free Higher Education and Eliminate Student Debt</summary>
+        <div class="details-content">
+            <span class="position-marker">I support eliminating student debt and making higher education free.</span>
+            
+            <p>The current system is extractive and counterproductive. A country benefits from having an educated populace. We should be paying people to go to college, not extracting wealth from them for decades after they graduate.</p>
+            
+            <p>Where administrative costs have become bloated, they should be reined in. Universities should be institutions of learning and professional development, not engines of debt creation.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Economy - Break Up Monopolies</summary>
+        <div class="details-content">
+            <span class="position-marker">I support aggressive antitrust enforcement.</span>
+            
+            <p>Concentrated corporate power is concentrated power. It corrupts markets, captures regulators, and undermines democracy. Breaking up monopolies isn't anti-business — it's pro-market. Competition only works when there are actual competitors.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== HEALTHCARE ==================== -->
+<div class="category-header">Healthcare</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Healthcare - Single-Payer, No Exceptions</summary>
+        <div class="details-content">
+            <span class="position-marker">I support single-payer universal healthcare.</span>
+            
+            <p>Healthcare is not a market good. When you're sick, you don't have bargaining power. You can't shop around when you're having a heart attack. The premise of market-based healthcare is fundamentally flawed.</p>
+            
+            <p>Single-payer eliminates the insurance middlemen who add cost without adding value. It allows the government to negotiate drug prices directly. It ensures that no one goes bankrupt because they got sick.</p>
+            
+            <p>This is not radical. Every other developed country does this. We pay more and get worse outcomes because we've allowed the healthcare industry to capture the system.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Bodily Autonomy - A Woman Controls Her Own Body</summary>
+        <div class="details-content">
+            <span class="position-marker">I support a woman's right to control her own body.</span>
+            
+            <p>A woman, as a thinking intelligent being, has a right to make decisions about her own body. That's foundational.</p>
+            
+            <p>I also believe that in a more just society — with universal healthcare, accessible contraception, economic security, and genuine support for families — abortion rates will decline naturally. Desperation drives many abortions. Remove the desperation, and people will make different choices.</p>
+            
+            <p>There must be a line drawn somewhere regarding late-term procedures, and I'm receptive to reasonable arguments about where that line should be. But the fundamental principle of bodily autonomy is not negotiable.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Healthcare - Government Negotiates Drug Prices Directly</summary>
+        <div class="details-content">
+            <span class="position-marker">I support direct government negotiation of drug prices.</span>
+            
+            <p>With single-payer healthcare, the government becomes the sole purchaser and can negotiate directly with pharmaceutical companies. This is how every other country keeps drug prices reasonable. The current system, where Medicare is prohibited from negotiating, is pure corporate capture.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Healthcare - Mental Health is Health</summary>
+        <div class="details-content">
+            <span class="position-marker">I support universal mental health coverage as part of comprehensive healthcare.</span>
+            
+            <p>Mental health is health. The current system criminalizes mental illness because treatment isn't accessible. People who need care end up in jails and prisons instead of hospitals and clinics.</p>
+            
+            <p>Universal healthcare with robust mental health coverage is the upstream solution. Treat people before they're in crisis, and you prevent cascading harms.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Healthcare - Addiction is a Public Health Issue, Not a Crime</summary>
+        <div class="details-content">
+            <span class="position-marker">I support treating addiction as a public health issue, not a criminal one.</span>
+            
+            <p>Addiction is escape from a cruel reality. People in despair seek relief. Criminalizing that despair has failed catastrophically — it fills prisons, destroys families, and does nothing to reduce addiction.</p>
+            
+            <p>The solution is access to healthcare, access to treatment, and reducing the desperation that drives people to seek escape in the first place. UBI and universal healthcare will do more to address addiction than any enforcement approach ever has.</p>
+            
+            <p>We should also work with our neighbors to address supply, and potentially work directly with producers. If they can manufacture for the black market, perhaps they can manufacture for the legitimate market. As exploitative trade practices ease, cartels will have incentive to go legitimate.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Healthcare - Protect Children, Respect Adult Autonomy on Gender Care</summary>
+        <div class="details-content">
+            <span class="position-marker">I support the following framework:</span>
+            
+            <ol>
+                <li>No chemical or surgical modification for minors</li>
+                <li>Free counseling available to anyone questioning their gender identity</li>
+                <li>For adults, if it's the right call between the patient, their doctor, and their counselor, it's acceptable</li>
+                <li>Possibly hormone blockers as early as 16, but this is tentative and I'm open to medical evidence and argument</li>
+            </ol>
+            
+            <p>The goal is protecting children from irreversible decisions while respecting adult autonomy and ensuring everyone has access to the support they need to figure out who they are.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Healthcare - Death with Dignity, with Guardrails</summary>
+        <div class="details-content">
+            <span class="position-marker">I support death with dignity, with appropriate guardrails.</span>
+            
+            <p>In a healthy society, people wouldn't be pushed to choose death over medical bankruptcy. The current situation — where people end their lives rather than drain their family's savings on futile treatment — is a policy failure, not a personal choice.</p>
+            
+            <p>With that caveat, competent adults facing terminal illness should have the right to choose when and how they die. Guardrails against abuse are essential, but the fundamental right should exist.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== CRIMINAL JUSTICE ==================== -->
+<div class="category-header">Criminal Justice</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Criminal Justice - Rehabilitation as Standard, Isolation as Exception</summary>
+        <div class="details-content">
+            <span class="position-marker">I support making graduated reintegration the standard, not the exception.</span>
+            
+            <p>We pay more to treat people more inhumanely and produce worse outcomes. That's not a values statement — it's an empirical fact. The current system costs more per person than a college education, produces 70%+ recidivism rates, and inflicts unnecessary suffering that makes reintegration harder.</p>
+            
+            <p>The graduated reintegration model treats incarceration as a spectrum: from intensive residential care for those who need it, through structured transitional housing, to supervised community placement, to full release. Most incarcerated people will return to society eventually. The question is whether we prepare them to succeed or set them up to fail.</p>
+            
+            <p>High-security isolation should be the exception, reserved for genuine threats to safety — not the default we subject everyone to.</p>
+            
+            <p>This is the rational approach. It happens to also be the humane approach. That's not a coincidence.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Criminal Justice - Police Must Actually Serve and Protect</summary>
+        <div class="details-content">
+            <span class="position-marker">I support meaningful police accountability.</span>
+            
+            <p>The Epicurean Paradox applies to police: if they can help and won't, they're malevolent; if they want to help and can't, they're impotent; if they can't and won't, why call them police?</p>
+            
+            <p>Castle Rock v. Gonzales established that police have no constitutional duty to protect individuals. Legislative mandates to protect mean nothing if they're not enforced. "Shall" is a lie when no one enforces it.</p>
+            
+            <p>I support ending qualified immunity, establishing clear accountability mechanisms, and reforming police culture. The goal is police who actually serve and protect communities, not occupy them.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Criminal Justice - Abolish the Death Penalty, No Exceptions</summary>
+        <div class="details-content">
+            <span class="position-marker">I support abolishing the death penalty. No exceptions.</span>
+            
+            <p>We are wrong often enough that we have executed innocent people. That alone is disqualifying. The state should not have the power to kill its citizens when we cannot guarantee we're killing the guilty.</p>
+            
+            <p>Incarceration is sufficient for the worst offenders. They can be held away from society while still having the opportunity to pursue exoneration if wrongly convicted, or to find whatever redemption is available to them.</p>
+            
+            <p>This is not negotiable. I will not sanction the murder of innocents. Full stop.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Criminal Justice - Eliminate Cash Bail</summary>
+        <div class="details-content">
+            <span class="position-marker">I support eliminating cash bail.</span>
+            
+            <p>If someone is a danger to society, they should be held regardless of wealth. If they're not a danger, they should be released regardless of poverty. Cash bail creates a two-tiered system where the wealthy go free and the poor rot in jail awaiting trial for minor offenses.</p>
+            
+            <p>More broadly: crime will plummet in a more just society. The majority of crime is born of despair. Eliminate the despair, and you eliminate most crime. The criminal justice system we need is much smaller than the one we have.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Civil Rights - The Right to Bear Arms, with Consensus-Built Guardrails</summary>
+        <div class="details-content">
+            <span class="position-marker">I support the right to keep and bear arms, with consensus-built guardrails.</span>
+            
+            <p>The Second Amendment was always meant as a check against tyrannical government disarming and subjugating the population. If there were ever an argument for this, the Gazan resistance is proof that the double-edged sword cuts in favor of the Second Amendment. Venezuela's militia network has similarly served as a deterrent against US-backed intervention.</p>
+            
+            <p>That means it is incumbent on We the People to engineer guardrails for this privilege — to protect ourselves from tyrannical government by force of arms if necessary, while addressing the epidemic of gun violence.</p>
+            
+            <p>The problem between the pro- and anti-gun-control camps has always been that the anti-gun side was terrified the pro-control side would use any increase in regulation to demand more. The slippery slope argument was valid. What the pro-control side failed to do, spectacularly and self-defeatingly, was reassure the other side that that wasn't exactly what they were trying to do.</p>
+            
+            <p>I can bridge this gap because I genuinely understand both arguments and see exactly where each side was right. I will not dictate what the solution looks like. I will work with all parties in an open and transparent manner to find a consensus we can all agree on.</p>
+            
+            <p>Gun violence is out of control, and it WILL get better under a healthier society. Desperation, alienation, and hopelessness drive much of the violence we see. Address those root causes, and the crisis diminishes — without disarming the populace.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Criminal Justice - More Permissive Drug Policies</summary>
+        <div class="details-content">
+            <span class="position-marker">I support more permissive drug policies, with care for dangerous substances.</span>
+            
+            <p>Drugs and addiction are escape from the horrors of a cruel reality. Remove the cruelty, and the problem declines. Criminalization has failed — it fills prisons while doing nothing to reduce use.</p>
+            
+            <p>The public should be allowed to decide for themselves how to handle recreational substances. I favor more lax rules generally, though genuinely dangerous substances must still be handled with care.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== FOREIGN POLICY ==================== -->
+<div class="category-header">Foreign Policy</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Foreign Policy - End Military Aid to Israel</summary>
+        <div class="details-content">
+            <span class="position-marker">I support ending all military aid to Israel.</span>
+            
+            <p>Israel's occupation of Palestine has been illegal from the start. The establishment of Israel involved mass displacement in violation of international law, and every action since has been a continuation of that original violation. An occupying power cannot claim self-defense against the population it occupies — that's settled international law.</p>
+            
+            <p>The path to legitimacy existed: Israel could have granted Palestinians full equal rights, allowed right of return, established a coalition government. They chose apartheid instead. Duration of occupation does not create legitimacy. You cannot squat on stolen land for 77 years and claim it's now yours.</p>
+            
+            <p>I am not unsympathetic to Israelis born into this situation who had no part in the original displacement. But sympathy does not override legal and moral reality. The solution is a single democratic state with equal rights for all inhabitants — not continued ethnic cleansing funded by American taxpayers.</p>
+            
+            <p>The genocide in Gaza is being conducted with American weapons and American money. That makes us complicit. It stops.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Foreign Policy - Russia is a Partner, Not an Enemy</summary>
+        <div class="details-content">
+            <span class="position-marker">I will push for a negotiated end to the conflict on day one.</span>
+            
+            <p>Unlike current leadership, I can actually end this war, because I'm willing to address Russia's legitimate security concerns.</p>
+            
+            <p>NATO expansion to Russia's borders was a provocation. We would not accept Russian military alliances in Mexico or Canada; we cannot expect Russia to accept NATO in Ukraine. The solution is to commit to scaling back NATO's eastern expansion and guaranteeing Ukrainian neutrality.</p>
+            
+            <p>A Russia whose security concerns are respected has no incentive to continue the assault on Ukraine. We will rebuild and mend fences. Seventy years of Cold War hostility were not inevitable — they were chosen. We can choose differently.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Foreign Policy - China is an Ally, Not an Adversary</summary>
+        <div class="details-content">
+            <span class="position-marker">I support treating China as a key strategic partner, not a global adversary.</span>
+            
+            <p>The framing of China as an enemy serves the military-industrial complex, not the American people. China is a major economy, a nuclear power, and a civilization with legitimate interests. Treating them as an adversary guarantees conflict; treating them as a partner enables cooperation on shared challenges like climate change.</p>
+            
+            <p>This doesn't mean ignoring genuine disagreements. It means handling those disagreements through diplomacy rather than saber-rattling.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Foreign Policy - Scale Back NATO, Reduce Military Spending</summary>
+        <div class="details-content">
+            <span class="position-marker">I support scaling back NATO and reducing military spending.</span>
+            
+            <p>NATO should be subsumed under the UN, as should have happened after World War II. The US committed to a rules-based international order and then immediately exempted itself from the rules. That hypocrisy undermines everything we claim to stand for.</p>
+            
+            <p>Military spending will be reduced significantly. The military-industrial complex is a massive beast that will take time to untangle, but the direction is clear: an agile, defensive force rather than a global occupation force.</p>
+            
+            <p>Much of the current military budget can be redirected to social programs. The military, ironically, already functions as a jobs program and provides the kind of universal services (healthcare, housing, education) that we deny to civilians. As we draw down, service members can transition to civilian roles in an expanded public sector.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Foreign Policy - Stop Propping Up Gulf Monarchies</summary>
+        <div class="details-content">
+            <span class="position-marker">I oppose US support for anti-democratic Gulf monarchies.</span>
+            
+            <p>We prop up authoritarian regimes in the Gulf to keep the region fractured and to maintain control over oil markets. This is imperialism, plain and simple. It generates terrorism, destabilizes the region, and makes us complicit in human rights abuses.</p>
+            
+            <p>A foreign policy based on actual values rather than resource extraction would look very different.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== IMMIGRATION ==================== -->
+<div class="category-header">Immigration</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Immigration - Humane Policy that Acknowledges US Responsibility</summary>
+        <div class="details-content">
+            <span class="position-marker">I support humane immigration policy that acknowledges US responsibility.</span>
+            
+            <p>Much of the immigration pressure we face is blowback from our own policies: sanctions that destroy economies, trade agreements that extract wealth, coups that destabilize governments, drug wars that empower cartels. We bear responsibility for the conditions we helped create.</p>
+            
+            <p>Anyone seeking a better life is welcome, but the process must be orderly:</p>
+            <ul>
+                <li>Registration for permanent residency with a pathway to citizenship</li>
+                <li>Capacity-based placement — matching arrivals to communities that have housing and work available, so we don't flood any single area</li>
+                <li>Humane treatment throughout — no family separation, no indefinite detention, no cruelty</li>
+            </ul>
+            
+            <p>Border security can be achieved humanely. It does not require walls, cages, or dehumanization.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Immigration - Birthright Citizenship is Non-Negotiable</summary>
+        <div class="details-content">
+            <span class="position-marker">I support birthright citizenship without qualification.</span>
+            
+            <p>If you are born here, you are a citizen. If this is the only home you've ever known, you are a citizen. Attempts to revoke birthright citizenship are nativist attacks on the Fourteenth Amendment and should be rejected.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Immigration - Full Citizenship for Dreamers</summary>
+        <div class="details-content">
+            <span class="position-marker">I support full citizenship pathways for DACA recipients and Dreamers.</span>
+            
+            <p>People who were brought here as children and have lived their entire lives as Americans are Americans. Their legal status should reflect that reality.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== ENVIRONMENT ==================== -->
+<div class="category-header">Environment</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Environment - Aggressive Transition Away from Fossil Fuels</summary>
+        <div class="details-content">
+            <span class="position-marker">I support aggressive transition away from fossil fuels.</span>
+            
+            <p>Everyone is an environmentalist at heart. We convince ourselves otherwise because there's no alternative, because we need to get by, because everyone else is doing it. But everyone else wants to stop too — we're just trapped in a game theory nightmare where no one wants to move first.</p>
+            
+            <p>The fossil fuel industry is one of the most captured, monopolized, corrupted institutions of control the world has ever seen. They knew about climate change decades ago and chose to fund denial instead of transition. That's not a market failure — it's a crime.</p>
+            
+            <p>We need:</p>
+            <ul>
+                <li>Massive investment in clean energy alternatives</li>
+                <li>Intelligent phase-out of fossil fuels</li>
+                <li>Recognition that some petroleum products can't be replaced, but that doesn't mean we need to pump millions of years of sequestered carbon into the atmosphere for energy</li>
+            </ul>
+            
+            <p>We have one planet. We must be good stewards of it. There is no economy on a dead world.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== DEMOCRACY ==================== -->
+<div class="category-header">Democracy and Governance</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Democracy - Universal Access to Voting</summary>
+        <div class="details-content">
+            <span class="position-marker">I support universal access to voting.</span>
+            
+            <p>The right to vote is foundational to democracy. Every barrier to voting — voter ID laws designed to suppress turnout, polling place closures, purged voter rolls, gerrymandered districts — is an attack on self-governance.</p>
+            
+            <p>Black women remain disproportionately disenfranchised in this country. That's not history — it's the present. The line from Dred Scott to Plessy to today is unbroken. We must break it.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Democracy - Money is Not Speech</summary>
+        <div class="details-content">
+            <span class="position-marker">I support overturning Citizens United and publicly financing elections.</span>
+            
+            <p>Money is not speech. Corporations are not people. The current system, where billionaires can buy elections and politicians must spend half their time fundraising, is legalized corruption.</p>
+            
+            <p>Public financing of elections would free candidates to actually represent constituents instead of donors. This is essential to breaking the capture.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Democracy - Reform the Supreme Court</summary>
+        <div class="details-content">
+            <span class="position-marker">I support structural reform of the Supreme Court.</span>
+            
+            <p>The Court has become a partisan institution that issues decisions wildly out of step with both the Constitution's text and popular will. Term limits, expanded seats, or other structural reforms are necessary to restore legitimacy.</p>
+            
+            <p>I'm open to various mechanisms. The goal is a Court that interprets law rather than legislates from the bench on behalf of the powerful.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Democracy - Restore Legislative Accountability</summary>
+        <div class="details-content">
+            <span class="position-marker">I will push for restoring legislative accountability over rulemaking.</span>
+            
+            <p>Congress has abdicated its responsibility by delegating vast rulemaking authority to executive agencies. This creates an accountability gap: voters elect legislators, but unelected bureaucrats make the rules.</p>
+            
+            <p>I support a framework where Congress retains decision-making authority while consulting with experts. Legislative commissions can collaborate with technical specialists to craft rules, but the actual authority remains with elected representatives. The executive implements; it does not legislate.</p>
+            
+            <p>The line I propose: any rule that applies coercive force to individuals requires legislative authorization. Execution and implementation stay with agencies; lawmaking stays with Congress.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Democracy - Long-Term Vision: A New Constitutional Convention</summary>
+        <div class="details-content">
+            <span class="position-marker">I support, as a long-term vision, a constitutional convention to address foundational flaws.</span>
+            
+            <p>The Constitution we have is a product of 18th-century compromises, many of them morally catastrophic. The three-fifths clause wasn't an awkward necessity — it was foundational corruption. And the amendment process is so sclerotic that meaningful reform is nearly impossible.</p>
+            
+            <p>A clean rewrite would preserve the genuinely good structural innovations — separation of powers, federalism, independent judiciary — while embedding strong positive rights rather than just negative liberties. South Africa did this in 1996. It's possible.</p>
+            
+            <p>This is a generational project, not an immediate policy proposal. But it's the horizon we should be working toward.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== CIVIL RIGHTS ==================== -->
+<div class="category-header">Civil Rights</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Civil Rights - Love is Love, Stay Out of Bedrooms</summary>
+        <div class="details-content">
+            <span class="position-marker">I support full equality for LGBTQ+ individuals.</span>
+            
+            <p>The state has absolutely zero interest in dictating who can love whom. Outside of protecting those incapable of consent, what consenting adults do is none of the government's business.</p>
+            
+            <p>Love is love. Marriage equality is settled and should remain so. Employment discrimination, housing discrimination, and all other forms of anti-LGBTQ+ discrimination should be prohibited.</p>
+            
+            <p>If you don't like LGBTQ+ people because they're "icky," grow up.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Civil Rights - Universal Programs Over Identity Carve-Outs</summary>
+        <div class="details-content">
+            <span class="position-marker">I support addressing systemic inequality through universal programs, not identity-based carve-outs.</span>
+            
+            <p>Affirmative action and DEI programs were noble in intention but flawed in execution. They were bandaids on a horrible system that never addressed the underlying disease. They attempted to catapult targeted groups to parity without fixing what made them unequal in the first place.</p>
+            
+            <p>Worse, they had the side effect of scapegoating young white men for the sins of their fathers, telling them they deserved their diminished prospects because their ancestors had benefited. This was never going to build solidarity. It was always going to radicalize.</p>
+            
+            <p>And it did. The alt-right pipeline is real. Young white men experiencing disenfranchisement, told they deserve it, were easy prey for demagogues offering someone to blame.</p>
+            
+            <p>The solution to historic systemic disenfranchisement cannot be different disenfranchisement. It must be universal programs that lift everyone: UBI that helps all poor people regardless of race, universal healthcare that serves everyone, criminal justice reform that addresses mass incarceration (which is itself deeply racialized).</p>
+            
+            <p>This is not a retreat from racial justice. It's an advance toward it by means that actually work and actually build the coalitions necessary to sustain change.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Civil Rights - Robust Free Speech, Oppose Censorship</summary>
+        <div class="details-content">
+            <span class="position-marker">I support robust free speech protections and oppose both government and corporate censorship.</span>
+            
+            <p>The answer to bad speech is more speech, not suppression. Deplatforming and content moderation have been applied selectively to protect establishment narratives while silencing dissent — as we've seen with Palestine solidarity content.</p>
+            
+            <p>This is why I built UnitedWeRise: a platform outside corporate control, where ideas can be debated on their merits rather than suppressed by algorithms optimized for profit.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== EDUCATION ==================== -->
+<div class="category-header">Education</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Education - Massive Investment in Public Education</summary>
+        <div class="details-content">
+            <span class="position-marker">I support massively increased investment in public education.</span>
+            
+            <p>More teachers. More programs. More schools. More resources.</p>
+            
+            <p>An educated populace is the foundation of democracy. Every dollar spent on education pays dividends in reduced crime, increased productivity, and stronger communities. The current system, starved of resources and attacked by privatization schemes, is failing students by design.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Education - Free Public Higher Education</summary>
+        <div class="details-content">
+            <span class="position-marker">I support free public higher education.</span>
+            
+            <p>As addressed above: we should be paying people to go to college, not extracting debt from them for decades. Education is a public good that benefits everyone. Treat it like one.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== HOUSING ==================== -->
+<div class="category-header">Housing</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Housing - Housing First for Homelessness</summary>
+        <div class="details-content">
+            <span class="position-marker">I support housing-first policies for homelessness.</span>
+            
+            <p>You cannot address any other issue in someone's life — addiction, mental health, employment — while they're living on the street. Housing first, then services.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Housing - Pathway to Ownership, End Landlordism</summary>
+        <div class="details-content">
+            <span class="position-marker">I support policies that enable home ownership and eliminate landlordism.</span>
+            
+            <p>Phase in taxes on ownership of multiple residential properties until it becomes cost-prohibitive to own more than two or three. This frees up housing stock for people who will actually live in their homes.</p>
+            
+            <p>No more lords holding sway over someone else's home. The word "landlord" tells you everything you need to know about the relationship.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Housing - Expand Public Housing Where Needed</summary>
+        <div class="details-content">
+            <span class="position-marker">I support expanding public housing where private markets fail to provide adequate supply.</span>
+            
+            <p>If private development can't or won't build enough housing, the public sector must fill the gap. Housing is too essential to be left entirely to profit motive.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== OTHER ==================== -->
+<div class="category-header">Other Issues</div>
+<div class="issues-category">
+    
+    <details>
+        <summary>Governance - No Constitutional Age Limits</summary>
+        <div class="details-content">
+            <span class="position-marker">I oppose constitutional age limits for elected officials.</span>
+            
+            <p>It's unconstitutional, and in a well-functioning democracy, unnecessary. Voters can decide if their representatives are too old. The problem isn't age — it's that our democracy doesn't function well enough for accountability to work.</p>
+            
+            <p>Fix the democracy. The age issue solves itself.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Governance - Presidents Are Not Above the Law</summary>
+        <div class="details-content">
+            <span class="position-marker">I support meaningful accountability for presidents while respecting the separation of powers.</span>
+            
+            <p>The recent expansion of presidential immunity is corrupt and dangerous. No president should be above the law. At the same time, there are legitimate concerns about presidents being harassed by politically motivated prosecutions.</p>
+            
+            <p>The solution is an empowered populace and a responsive legislature that can hold presidents accountable through political means, with criminal prosecution reserved for clear violations. The current system, where presidents can apparently commit crimes with impunity, is intolerable.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Governance - January 6: Accountability Flows Upward</summary>
+        <div class="details-content">
+            <span class="position-marker">I support accountability focused upward, not downward.</span>
+            
+            <p>The January 6 pardons were likely appropriate for most participants — people who were swept up, manipulated, and made desperate by a system that failed them. Retribution against the foot soldiers while the architects escape is how injustice perpetuates itself.</p>
+            
+            <p>Those with actual power who organized, funded, and directed the violence should face accountability. The people at the top, not the people at the bottom.</p>
+            
+            <p>Political violence is a symptom of a broken system. Fix the system, and the violence diminishes. Prosecuting the desperate while protecting the powerful just breeds more desperation.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Civil Rights - Legalize and Regulate Sex Work</summary>
+        <div class="details-content">
+            <span class="position-marker">I support decriminalizing sex work and regulating it like other industries.</span>
+            
+            <p>Consenting adults should be able to make their own choices about their bodies. Criminalization pushes sex work underground, making it more dangerous for everyone involved.</p>
+            
+            <p>Legalize, regulate, tax. Provide health and safety protections. Treat sex workers as workers with rights, not criminals to be prosecuted.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== DEEPER CUTS ==================== -->
+<div class="deeper-cuts">
+    <div class="deeper-cuts-header">
+        <h2>Deeper Cuts</h2>
+        <p>For those who want to go further</p>
+    </div>
+    
+    <details>
+        <summary>The Coordination Bottleneck - Why I Built UnitedWeRise</summary>
+        <div class="details-content">
+            <p>The problem isn't ideas. There are plenty of good ideas. The problem is coordination.</p>
+            
+            <p>The ability for ordinary people to find each other, communicate without mediation by hostile interests, and act collectively — that's the scarce resource. The parties, the media, the donor class don't gatekeep policy. They gatekeep access to coordination.</p>
+            
+            <p>"TINA" — There Is No Alternative — isn't a factual claim. It's a control mechanism. Convince people the current arrangement is the only possible one, and resistance becomes irrational by definition.</p>
+            
+            <p>This is why I built UnitedWeRise. It's infrastructure for coordination outside gatekeeper control. If we can organize at scale without being captured, co-opted, or crushed, policy becomes downstream of empowerment.</p>
+            
+            <p>The sclerotic old system where nothing changes is not inevitable. It's maintained. And what is maintained can be changed.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>The Free Market Paradox - Why Libertarians Were Right on Paper</summary>
+        <div class="details-content">
+            <p>Libertarians cracked the code but never understood why it didn't work.</p>
+            
+            <p>They were right that free markets produce efficient outcomes. They were right that voluntary exchange benefits both parties. They were right that centralized planning fails. On paper, they had the better argument.</p>
+            
+            <p>But they could never figure out why, despite being right on paper, they were always wrong in reality.</p>
+            
+            <p>What they never understood is that the free market has never been free. A captured market cannot function as a market. When one side of every transaction has overwhelming leverage, "voluntary exchange" is a fiction. When concentrated wealth buys the referees, the rules serve the wealthy.</p>
+            
+            <p>Libertarians saw that regulation often failed and concluded that regulation was the problem. What they missed is that regulation failed because it was captured — written by and for the interests it was supposed to restrain.</p>
+            
+            <p>The solution isn't no regulation. It's regulation that actually breaks the capture. Equalize power, and markets work. Refuse to equalize power, and markets become exploitation engines.</p>
+            
+            <p>I believe in markets. I just believe they require conditions that have never been allowed to exist.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>The Autopsy of Affirmative Action</summary>
+        <div class="details-content">
+            <p>Affirmative action failed not because it was too radical, but because it wasn't radical enough.</p>
+            
+            <p>The diagnosis was correct: centuries of slavery, Jim Crow, redlining, and discrimination had created massive racial wealth and opportunity gaps. Something needed to be done.</p>
+            
+            <p>The prescription was inadequate: instead of dismantling the systems that created inequality, we tried to catapult individuals over the barriers while leaving the barriers intact. We handed out ladders instead of tearing down walls.</p>
+            
+            <p>The side effects were predictable: when you distribute scarce opportunities by demographic category, you create resentment among those excluded. Young white men, experiencing their own economic precarity, were told they deserved it because their ancestors had benefited from racism. Some of them had never benefited from anything.</p>
+            
+            <p>The backlash was weaponized: demagogues offered these alienated young men someone to blame — not the billionaires who had rigged the economy, but the minorities who were supposedly cutting in line. Divide and conquer worked again.</p>
+            
+            <p>The path forward is universal programs that address the underlying inequality. UBI helps everyone below the floor, which disproportionately includes Black Americans because of historical injustice. Universal healthcare serves everyone, which disproportionately helps those who've been denied care. Criminal justice reform addresses mass incarceration, which has been explicitly racist in implementation.</p>
+            
+            <p>This is not colorblindness. It's recognition that race-targeted programs in a racist society generate backlash that undermines the programs and divides the coalition needed to sustain them. Universal programs build solidarity while disproportionately benefiting those most harmed by the current system.</p>
+        </div>
+    </details>
+    
+    <details>
+        <summary>Why I Can Talk to Anyone</summary>
+        <div class="details-content">
+            <p>I'm not interested in enemies. I'm interested in converts.</p>
+            
+            <p>Most people who disagree with me are not evil. They're wrong, or they're misinformed, or they're captured by frames that don't serve them, or they're protecting interests they think are threatened. All of that can be worked with.</p>
+            
+            <p>The Zionist who fears annihilation isn't evil — they've been told their survival depends on a state that practices apartheid. That fear was cultivated deliberately by people who benefit from the conflict continuing. I can talk to that person.</p>
+            
+            <p>The MAGA voter who feels left behind isn't evil — the system actually did fail them, and someone offered them a story about why and someone to blame. The story was wrong, but the feeling was real. I can talk to that person.</p>
+            
+            <p>The progressive who thinks I'm not radical enough isn't evil — they've seen too many compromises betray the cause and they're suspicious of anyone who talks about working with the other side. That suspicion is earned. I can talk to that person.</p>
+            
+            <p>The only people I can't reach are those who know exactly what they're doing, benefit from it, and refuse to stop. That's a smaller group than you think. Most of the people who seem like enemies are just people who haven't yet seen an alternative that makes sense to them.</p>
+            
+            <p>I'm offering that alternative. If the framework is right, it works for everyone — left and right, liberal and conservative, urban and rural. The only people it doesn't work for are those at the very top who benefit from the current capture.</p>
+            
+            <p>And even they benefit from a healthier society. The billionaire in a gated compound, surrounded by security, terrified of the masses — that's not a good life. The anxiety of maintaining a fortress has costs. Some of them might even recognize that, given the chance.</p>
+            
+            <p>I can talk to anyone. Whether they'll listen is up to them.</p>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== CLOSING ==================== -->
+<div class="closing">
+    <p><em>This document is a living draft. Positions may evolve as I learn more, hear better arguments, and engage with more people. That's not flip-flopping — it's thinking.</em></p>
+    
+    <p><em>If you see something wrong, tell me. If you have a better idea, share it. If you want to help build this, reach out.</em></p>
+    
+    <p><strong>Let's raise the floor.</strong></p>
+</div>
+
+</main>
+
+<script>
+    function openModal() {
+        document.getElementById('aboutModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal() {
+        document.getElementById('aboutModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    
+    function closeModalOutside(event) {
+        if (event.target === document.getElementById('aboutModal')) {
+            closeModal();
+        }
+    }
+    
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>
